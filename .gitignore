@@ -1,0 +1,18 @@
+# Java / JavaFX
+*.class
+*.log
+
+# Maven
+target/
+
+# IDE
+.vscode/
+.idea/
+.settings/
+.classpath
+.project
+
+# Local tooling
+.m2/
+
+*.db

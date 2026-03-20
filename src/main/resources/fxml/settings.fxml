@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.pfm.baccalaureat.controller.SettingsController"
+            prefWidth="920" prefHeight="600">
+
+    <top>
+        <HBox spacing="10" styleClass="header" alignment="CENTER_LEFT">
+            <Label text="⚙️ Paramètres" styleClass="title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="⟵ Retour au menu" onAction="#retourMenu" styleClass="secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll">
+            <VBox spacing="20" styleClass="card">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <!-- Section Validation -->
+                <VBox spacing="12">
+                    <Label text="📋 Mode de validation" styleClass="subtitle"/>
+                    <Separator/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Mode :" minWidth="150"/>
+                        <ChoiceBox fx:id="choiceValidationMode" prefWidth="200"/>
+                    </HBox>
+
+                    <Label text="• RELAX : Accepte les noms propres sans API (pays/ville/prénoms)" wrapText="true" styleClass="muted-note"/>
+                    <Label text="• STRICT : Vérifie tout via API (plus précis, mais nécessite internet)" wrapText="true" styleClass="muted-note"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Langue :" minWidth="150"/>
+                        <ChoiceBox fx:id="choiceLanguage" prefWidth="200"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="URL dictionnaire FR :" minWidth="150"/>
+                        <TextField fx:id="txtDictionaryApiUrlFr" prefWidth="520" promptText="https://.../{word}"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="URL dictionnaire EN :" minWidth="150"/>
+                        <TextField fx:id="txtDictionaryApiUrl" prefWidth="520" promptText="https://.../{word}"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="URL Wikidata :" minWidth="150"/>
+                        <TextField fx:id="txtWikidataApiUrl" prefWidth="520" promptText="https://.../{query}"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Section Multijoueur -->
+                <VBox spacing="12">
+                    <Label text="🌐 Multijoueur" styleClass="subtitle"/>
+                    <Separator/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Port par défaut :" minWidth="150"/>
+                        <TextField fx:id="txtMultiPort" prefWidth="200" promptText="5000"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Durée par défaut (sec) :" minWidth="150"/>
+                        <TextField fx:id="txtMultiTimeout" prefWidth="200" promptText="60"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Section Jeu -->
+                <VBox spacing="12">
+                    <Label text="🎮 Configuration du jeu" styleClass="subtitle"/>
+                    <Separator/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Durée solo (sec) :" minWidth="150"/>
+                        <TextField fx:id="txtSoloDuration" prefWidth="200" promptText="60"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Points mot valide :" minWidth="150"/>
+                        <TextField fx:id="txtPointsValid" prefWidth="200" promptText="10"/>
+                    </HBox>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Points mot unique :" minWidth="150"/>
+                        <TextField fx:id="txtPointsUnique" prefWidth="200" promptText="20"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Section Apparence -->
+                <VBox spacing="12">
+                    <Label text="🎨 Apparence" styleClass="subtitle"/>
+                    <Separator/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Thème :" minWidth="150"/>
+                        <ChoiceBox fx:id="choiceTheme" prefWidth="200"/>
+                    </HBox>
+
+                    <CheckBox fx:id="chkAnimations" text="Activer les animations"/>
+                    <CheckBox fx:id="chkSoundEffects" text="Activer les effets sonores"/>
+
+                    <VBox fx:id="previewCard" spacing="10" styleClass="preview-card">
+                        <Label text="Aperçu instantané" styleClass="subtitle"/>
+                        <Label fx:id="lblPreviewTheme" text="Theme actif : Clair" styleClass="muted-note"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Button text="Bouton principal" styleClass="primary" disable="true"/>
+                            <Button text="Secondaire" styleClass="secondary" disable="true"/>
+                            <Label text="Feedback visuel" styleClass="info"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+
+                <!-- Boutons d'action -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button text="💾 Sauvegarder" onAction="#sauvegarder" styleClass="primary"/>
+                    <Button text="↻ Réinitialiser" onAction="#reinitialiser" styleClass="secondary"/>
+                    <Button text="🗑️ Effacer cache" onAction="#effacerCache" styleClass="danger"/>
+                </HBox>
+
+                <Label fx:id="lblStatus" text="" styleClass="info" alignment="CENTER"/>
+                <Label fx:id="lblError" text="" styleClass="error" alignment="CENTER"/>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

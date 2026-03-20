@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.pfm.baccalaureat.controller.MainController"
+            prefWidth="920" prefHeight="600"
+            styleClass="hero-screen">
+
+    <top>
+        <VBox spacing="0" alignment="CENTER">
+            <padding>
+                <Insets top="40" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Titre principal avec emoji -->
+            <Label text="📝 Jeu du Baccalauréat" styleClass="hero-title"/>
+            
+            <Label text="Teste tes connaissances et ta rapidité !" styleClass="hero-subtitle"/>
+
+            <!-- Choix de langue -->
+            <HBox spacing="12" alignment="CENTER" styleClass="hero-inline-row">
+                <Label text="🌐 Langue :" styleClass="hero-chip-label"/>
+                <ChoiceBox fx:id="langChoice" prefWidth="100" styleClass="hero-choice"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" alignment="CENTER">
+            <padding>
+                <Insets top="20" right="100" bottom="40" left="100"/>
+            </padding>
+
+            <!-- Carte principale avec les boutons -->
+            <VBox spacing="18" alignment="CENTER" styleClass="menu-panel">
+
+                <!-- Mode Solo -->
+                <Button text="🎮 Mode Solo" onAction="#lancerSolo" 
+                        prefWidth="300" prefHeight="55"
+                        styleClass="menu-button-primary"/>
+
+                <!-- Mode Multijoueur -->
+                <Button text="🌐 Mode Multijoueur" onAction="#lancerMultijoueur" 
+                        prefWidth="300" prefHeight="55"
+                        styleClass="menu-button-success"/>
+
+                <!-- Séparateur -->
+                <Separator prefWidth="280" styleClass="menu-separator"/>
+
+                <!-- Gérer catégories -->
+                <Button text="📚 Gérer les catégories" onAction="#gererCategories" 
+                        prefWidth="300" prefHeight="45"
+                        styleClass="menu-button-soft"/>
+
+                <!-- Paramètres -->
+                <Button text="⚙️ Paramètres" onAction="#ouvrirParametres" 
+                        prefWidth="300" prefHeight="45"
+                        styleClass="menu-button-neutral"/>
+
+            </VBox>
+
+            <!-- Footer info -->
+            <Label text="Version 2.0 • Créé avec JavaFX" styleClass="hero-footer"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

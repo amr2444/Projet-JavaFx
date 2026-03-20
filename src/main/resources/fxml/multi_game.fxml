@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.pfm.baccalaureat.controller.MultiGameController"
+            prefWidth="920" prefHeight="700">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="header">
+            <Label text="🌐 Partie Multijoueur" styleClass="title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Lettre :" styleClass="subtitle"/>
+            <Label fx:id="lblLetter" text="?" styleClass="badge badge-large"/>
+
+            <Label text="Temps :" styleClass="subtitle"/>
+            <Label fx:id="lblTimer" text="--s" styleClass="badge badge-medium"/>
+
+            <Button text="⟵ Quitter" onAction="#retour" styleClass="danger"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" styleClass="card">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="📝 Remplis un mot pour chaque catégorie" styleClass="subtitle"/>
+
+            <ScrollPane fitToWidth="true" prefHeight="350" styleClass="scroll">
+                <content>
+                    <VBox spacing="12">
+                        <VBox fx:id="formBox" spacing="12"/>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Label fx:id="lblInfo" text="" styleClass="info"/>
+                <Label fx:id="lblError" text="" styleClass="error"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="✓ Envoyer mes réponses" onAction="#valider" styleClass="primary action-button"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Zone d'informations -->
+            <VBox spacing="8" alignment="CENTER" styleClass="hint-panel">
+                <Label text="💡 Astuce" styleClass="hint-title"/>
+                <Label text="Tu peux envoyer tes réponses plusieurs fois avant la fin du temps" 
+                       styleClass="hint-text"
+                       wrapText="true" alignment="CENTER"/>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

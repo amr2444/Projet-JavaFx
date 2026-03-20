@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.pfm.baccalaureat.controller.SoloController"
+            prefWidth="920" prefHeight="700">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="header">
+            <Label text="🎮 Mode Solo" styleClass="title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Lettre :" styleClass="subtitle"/>
+            <Label fx:id="lblLetter" text="?" styleClass="badge" 
+                   style="-fx-font-size: 20px; -fx-padding: 8 16 8 16;"/>
+
+            <Label text="Temps :" styleClass="subtitle"/>
+            <Label fx:id="lblTimer" text="--s" styleClass="badge"
+                   style="-fx-font-size: 16px; -fx-padding: 8 14 8 14;"/>
+
+            <Button text="🔄 Nouvelle lettre" onAction="#nouvelleLettre" 
+                    styleClass="secondary" style="-fx-font-size: 13px;"/>
+            <Button text="⟵ Menu" onAction="#retourMenu" styleClass="secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" styleClass="card">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="📝 Remplis un mot pour chaque catégorie" styleClass="subtitle"/>
+
+            <ScrollPane fitToWidth="true" prefHeight="300" styleClass="scroll">
+                <content>
+                    <VBox spacing="12">
+                        <VBox fx:id="formBox" spacing="12"/>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <Label fx:id="lblInfo" text="" styleClass="info"/>
+                <Label fx:id="lblError" text="" styleClass="error"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="✓ Valider mes réponses" onAction="#valider" 
+                        styleClass="primary" style="-fx-font-size: 15px;"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Section Résultats -->
+            <VBox spacing="10">
+                <Label text="🏆 Résultats" styleClass="subtitle"/>
+                <Label fx:id="lblScore" text="" 
+                       style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2563eb;"/>
+                <TextArea fx:id="txtDetails" editable="false" wrapText="true" 
+                          prefRowCount="6" styleClass="text-area"
+                          style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 13px;"/>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

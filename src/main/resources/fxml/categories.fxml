@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.pfm.baccalaureat.controller.CategoriesController"
+            prefWidth="920" prefHeight="600">
+
+    <!-- Header -->
+    <top>
+        <HBox spacing="10" styleClass="header" alignment="CENTER_LEFT">
+            <Label text="📚 Gestion des catégories" styleClass="title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="⟵ Retour au menu" onAction="#retourMenu" styleClass="secondary"/>
+        </HBox>
+    </top>
+
+    <!-- Center -->
+    <center>
+        <SplitPane dividerPositions="0.60">
+            <!-- Table (gauche) -->
+            <VBox spacing="12" styleClass="card">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="📋 Liste des catégories" styleClass="subtitle"/>
+                
+                <TableView fx:id="table" styleClass="table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="colName" text="Nom de la catégorie" prefWidth="380"/>
+                    </columns>
+                </TableView>
+                
+                <Label fx:id="lblInfo" text="" styleClass="info"/>
+            </VBox>
+
+            <!-- Form (droite) -->
+            <VBox spacing="15" styleClass="card">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+
+                <Label text="✏️ Formulaire" styleClass="subtitle"/>
+
+                <Separator/>
+
+                <VBox spacing="8">
+                    <Label text="Nom de la catégorie" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtName" promptText="Ex: Pays, Ville, Métier, Animal..."
+                              style="-fx-font-size: 14px;"/>
+                </VBox>
+
+                <Separator/>
+
+                <VBox spacing="10">
+                    <Label text="Actions" style="-fx-font-weight: bold; -fx-text-fill: #6b7280;"/>
+                    
+                    <HBox spacing="10">
+                        <Button text="➕ Ajouter" onAction="#ajouter" 
+                                styleClass="primary" HBox.hgrow="ALWAYS"
+                                style="-fx-font-size: 13px;"/>
+                        <Button text="✏️ Modifier" onAction="#modifier" 
+                                styleClass="secondary" HBox.hgrow="ALWAYS"
+                                style="-fx-font-size: 13px;"/>
+                    </HBox>
+
+                    <Button text="🗑️ Supprimer" onAction="#supprimer" 
+                            styleClass="danger"
+                            style="-fx-font-size: 13px;"/>
+                </VBox>
+
+                <Separator/>
+
+                <Button text="🧹 Vider le formulaire" onAction="#clearForm" 
+                        styleClass="secondary"
+                        style="-fx-font-size: 13px;"/>
+
+                <Label fx:id="lblError" text="" styleClass="error"/>
+
+                <!-- Info box -->
+                <VBox spacing="5" 
+                      style="-fx-background-color: #eff6ff; -fx-background-radius: 8px; -fx-padding: 12;">
+                    <Label text="💡 Astuce" style="-fx-font-weight: bold; -fx-text-fill: #1e40af;"/>
+                    <Label text="Catégories reconnues : Pays, Ville, Animal, Métier, Prénom (Fille/Garçon)" 
+                           wrapText="true" 
+                           style="-fx-text-fill: #1e40af; -fx-font-size: 11px;"/>
+                </VBox>
+
+            </VBox>
+        </SplitPane>
+    </center>
+
+</BorderPane>
